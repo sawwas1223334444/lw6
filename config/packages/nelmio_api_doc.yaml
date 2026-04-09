@@ -1,0 +1,12 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Notes API
+            description: API для управления заметками
+            version: 1.0.0
+        servers:
+            - url: http://localhost:8000
+              description: Local server
+    areas:
+        path_patterns:
+            - ^/api/notes
