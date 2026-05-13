@@ -1,4 +1,3 @@
-# config/services.yaml
 services:
     _defaults:
         autowire: true
@@ -10,3 +9,11 @@ services:
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
+
+    App\Security\JWTAuthenticator:
+        tags: ['monolog.logger']
+
+    App\Service\JWTService:
+        arguments:
+            $secretKey: '%env(JWT_SECRET_KEY)%'
+            $tokenTTL: '3600'
